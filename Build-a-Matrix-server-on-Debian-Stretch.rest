@@ -1,0 +1,20 @@
+Digital Ocean Debian 9.2 droplet. Run the following::
+
+  apt update
+  apt upgrade
+  apt install lighttpd curl htop apt-transport-https
+  
+  # import the key from matrix.org, install synapse
+  curl https://matrix.org/packages/debian/repo-key.asc | apt-key add -
+  echo deb https://matrix.org/packages/debian/ stretch main > /etc/apt/sources.list.d/synapse.list
+  apt update
+  # we need python2-lxml for URL preview
+  apt install matrix-synapse postgresql python-psycopg2 python-lxml
+  
+  # as postgres
+  createuser --interactive
+  
+  # as matrix-synapse
+  createdb synapse
+  psql -d synapse < db.sql # import database
+
